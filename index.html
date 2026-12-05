@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WildPulse | Wildlife Conservation & Field Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>WildPulse</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#explorer">Species Explorer</a>
+        <a href="#conservation">Red List Tracker</a>
+        <a href="#quiz">Wild Quiz</a>
+        <a href="#adopt" class="btn btn-sm btn-gold">Adopt a Species</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">Global Biodiversity Initiative</span>
+        <h1>Protecting Earth’s Untamed Heritage</h1>
+        <p>Explore fragile ecosystems, track endangered species recovery in real time, and join frontline conservation efforts across six continents.</p>
+        <div class="hero-actions">
+          <a href="#explorer" class="btn btn-gold">Explore Wildlife</a>
+          <a href="#conservation" class="btn btn-outline">View Conservation Data</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>44,000+</strong>
+            <span>Threatened Species</span>
+          </div>
+          <div class="metric">
+            <strong>180+</strong>
+            <span>Protected Sanctuaries</span>
+          </div>
+          <div class="metric">
+            <strong>1.2M</strong>
+            <span>Hectares Restored</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Field Spotlight Card -->
+      <aside class="spotlight-card">
+        <div class="spotlight-header">
+          <span class="live-dot"></span>
+          <span>FIELD SPOTLIGHT • SUNDA-BENGAL CORRIDOR</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=800&q=80" alt="Royal Bengal Tiger" class="spotlight-img" />
+        <div class="spotlight-body">
+          <div class="spotlight-title-row">
+            <h3>Royal Bengal Tiger</h3>
+            <span class="status-tag endangered">Endangered</span>
+          </div>
+          <p class="scientific-name">Panthera tigris tigris</p>
+          <p class="spotlight-desc">Camera-trap surveys across central and eastern mangrove corridors show steady cub survival rates where buffer zones remain undisturbed.</p>
+          <div class="spotlight-stats">
+            <div>
+              <small>Est. Wild Pop.</small>
+              <strong>~3,167 – 3,682</strong>
+            </div>
+            <div>
+              <small>Primary Habitat</small>
+              <strong>Mangroves & Dry Forests</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Interactive Wildlife Explorer -->
+  <section id="explorer" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Field Directory</span>
+          <h2>Interactive Species Explorer</h2>
+        </div>
+        <div class="explorer-controls">
+          <input type="text" id="searchInput" placeholder="Search species or habitat..." aria-label="Search species" />
+          <div class="filter-pills" id="filterPills">
+            <button class="pill active" data-category="all">All</button>
+            <button class="pill" data-category="Mammals">Mammals</button>
+            <button class="pill" data-category="Birds">Birds</button>
+            <button class="pill" data-category="Reptiles">Reptiles</button>
+            <button class="pill" data-category="Marine">Marine</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="species-grid" id="speciesGrid">
+        <!-- Cards dynamically injected via script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Endangered Species Recovery Tracker -->
+  <section id="conservation" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">IUCN Red List Telemetry</span>
+          <h2>Endangered Species Recovery Tracker</h2>
+        </div>
+        <p class="section-sub">Monitoring habitat restoration milestones and anti-poaching patrol coverage across critical biodiversity hotspots.</p>
+      </div>
+
+      <div class="tracker-grid" id="trackerGrid">
+        <!-- Progress items injected via script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Wild Trivia & Symbolic Adoption -->
+  <section id="quiz" class="section">
+    <div class="container split-layout">
+      
+      <!-- Quiz Widget -->
+      <div class="card quiz-card">
+        <span class="eyebrow">Test Your Field Knowledge</span>
+        <h3>Wild Trivia Challenge</h3>
+        <div id="quizContainer">
+          <div class="quiz-progress" id="quizProgress">Question 1 of 4</div>
+          <h4 class="quiz-question" id="quizQuestion">Loading question...</h4>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <button class="btn btn-gold hidden" id="nextQuestionBtn">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Symbolic Adoption & Certificate Generator -->
+      <div class="card adopt-card" id="adopt">
+        <span class="eyebrow">Direct Conservation Impact</span>
+        <h3>Symbolic Species Adoption</h3>
+        <p>Pledge support for anti-poaching patrols and generate your official Digital Wildlife Guardian Certificate.</p>
+        
+        <form id="adoptForm" class="adopt-form">
+          <div class="form-group">
+            <label for="guardianName">Your Full Name</label>
+            <input type="text" id="guardianName" required placeholder="e.g., Aarav Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="adoptSpeciesSelect">Select Species to Protect</label>
+            <select id="adoptSpeciesSelect">
+              <option value="Snow Leopard">Snow Leopard (Panthera uncia)</option>
+              <option value="Royal Bengal Tiger">Royal Bengal Tiger (Panthera tigris)</option>
+              <option value="Great Indian Bustard">Great Indian Bustard (Ardeotis nigriceps)</option>
+              <option value="Hawksbill Sea Turtle">Hawksbill Sea Turtle (Eretmochelys imbricata)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Conservation Tier</label>
+            <div class="tier-selector" id="tierSelector">
+              <button type="button" class="tier-btn active" data-tier="Forest Scout ($25)">Scout • $25</button>
+              <button type="button" class="tier-btn" data-tier="Habitat Defender ($50)">Defender • $50</button>
+              <button type="button" class="tier-btn" data-tier="Apex Patron ($100)">Patron • $100</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">Generate Guardian Certificate</button>
+        </form>
+
+        <!-- Certificate Preview -->
+        <div id="certificateBox" class="certificate hidden">
+          <div class="cert-border">
+            <span class="cert-seal">🌿 WILDPULSE OFFICIAL</span>
+            <h4>Wildlife Guardian Certificate</h4>
+            <p>This certifies that</p>
+            <h3 id="certUserName">Guardian Name</h3>
+            <p>has pledged <strong id="certTier">Forest Scout</strong> protection for the</p>
+            <h4 class="cert-species" id="certSpeciesName">Snow Leopard</h4>
+            <small id="certDate"></small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="#" class="logo">🌿 WildPulse</a>
+        <p>Dedicated to wildlife education, habitat preservation, and data-driven conservation.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#explorer">Species Directory</a>
+        <a href="#conservation">Red List Data</a>
+        <a href="#adopt">Adopt a Species</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Species Detail Modal -->
+  <div class="modal-backdrop hidden" id="speciesModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <img src="" alt="" id="modalImg" class="modal-img" />
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <div>
+            <h2 id="modalTitle">Species Name</h2>
+            <p class="scientific-name" id="modalScientific">Scientific Name</p>
+          </div>
+          <span class="status-tag" id="modalStatus">Status</span>
+        </div>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div class="modal-specs">
+          <div class="spec-box">
+            <small>Habitat</small>
+            <strong id="modalHabitat">-</strong>
+          </div>
+          <div class="spec-box">
+            <small>Est. Population</small>
+            <strong id="modalPop">-</strong>
+          </div>
+          <div class="spec-box">
+            <small>Ecological Role</small>
+            <strong id="modalRole">-</strong>
+          </div>
+        </div>
+        <div class="field-note">
+          <strong>Field Observation:</strong> <span id="modalFact"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
